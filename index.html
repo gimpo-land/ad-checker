@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>중개대상물 표시·광고 명시사항 자가점검기</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-dark: #0f172a;
+      --bg-dark-2: #1e293b;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-input: #cbd5e1;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --blue-text: #1d4ed8;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #78350f;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --green-text: #047857;
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --rose-text: #be123c;
+      --fs-base: 14px;
+      --fs-sm: 13px;
+      --fs-xs: 12.5px;
+    }
+
+    body.large-text {
+      --fs-base: 16.5px;
+      --fs-sm: 15px;
+      --fs-xs: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding-bottom: 56px;
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: var(--fs-base);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+      word-break: keep-all;
+    }
+
+    button, input, textarea { font-family: inherit; }
+
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-dark);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+    .header-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header-title-wrap { min-width: 0; }
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-icon svg { width: 16px; height: 16px; }
+    .header-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-font-toggle {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-dark-2);
+      border: 1px solid #475569;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-font-toggle:hover { background: #334155; }
+    .btn-font-toggle.is-active {
+      background: #fbbf24;
+      border-color: #fbbf24;
+      color: #0f172a;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 16px 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Banners */
+    .disclaimer-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: var(--fs-sm);
+      color: var(--amber-text);
+      line-height: 1.55;
+      display: flex;
+      gap: 10px;
+    }
+    .disclaimer-box svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: #d97706;
+      margin-top: 2px;
+    }
+
+    .kakao-banner {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: var(--fs-sm);
+      color: #991b1b;
+      line-height: 1.55;
+    }
+
+    .pii-alert {
+      background: #fef2f2;
+      border: 1.5px solid #f87171;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: var(--fs-sm);
+      color: #991b1b;
+      line-height: 1.55;
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .card-pad { padding: 16px; }
+    .stack-14 { display: flex; flex-direction: column; gap: 14px; }
+    .stack-12 { display: flex; flex-direction: column; gap: 12px; }
+
+    /* Step Badge & Heading */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .section-title {
+      margin: 0;
+      font-size: calc(var(--fs-base) + 1.5px);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Step 1 Toggle Button */
+    .office-toggle {
+      width: 100%;
+      padding: 14px 16px;
+      background: transparent;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .office-toggle:hover { background: #f8fafc; }
+    .office-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .office-summary {
+      margin: 2px 0 0;
+      font-size: var(--fs-xs);
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .office-toggle-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .saved-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #047857;
+    }
+    .chevron-icon {
+      width: 20px;
+      height: 20px;
+      color: #94a3b8;
+      transition: transform 0.2s ease;
+    }
+
+    /* Form Controls */
+    .office-panel {
+      padding: 12px 16px 16px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .header-title { font-size: 17px; }
+    }
+    .field-label {
+      display: block;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .field-note-red {
+      font-size: 12px;
+      font-weight: 500;
+      color: #e11d48;
+    }
+    .text-input, .text-area {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: var(--fs-base);
+      color: var(--text-main);
+      background: #fff;
+      border: 1px solid var(--border-input);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .text-input:focus, .text-area:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+    .text-area {
+      resize: vertical;
+      line-height: 1.6;
+      min-height: 172px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 0;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      padding: 10px 18px;
+      font-size: var(--fs-sm);
+    }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 10px 12px;
+      font-size: var(--fs-xs);
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-ghost {
+      background: transparent;
+      color: #64748b;
+      padding: 8px 10px;
+      font-size: var(--fs-xs);
+      margin-left: auto;
+    }
+    .btn-ghost:hover { color: #e11d48; }
+
+    .btn-chip-blue {
+      background: var(--blue-soft);
+      color: var(--blue-text);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: var(--fs-xs);
+    }
+    .btn-chip-blue:hover { background: #dbeafe; }
+    .btn-chip-gray {
+      background: #f1f5f9;
+      color: #475569;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: var(--fs-xs);
+    }
+    .btn-chip-gray:hover { background: #e2e8f0; }
+
+    .btn-cta {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #fff;
+      font-size: calc(var(--fs-base) + 1.5px);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
+    }
+    .btn-cta:hover { background: var(--blue-hover); }
+    .btn-cta svg { width: 20px; height: 20px; }
+
+    .btn-dark {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--bg-dark);
+      color: #fff;
+      font-size: calc(var(--fs-base) + 0.5px);
+      font-weight: 700;
+    }
+    .btn-dark:hover { background: var(--bg-dark-2); }
+    .btn-dark svg { width: 17px; height: 17px; }
+
+    /* Step 2 Header & Selectors */
+    .step2-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .step2-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step2-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .selector-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .selector-label {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: #334155;
+    }
+    .seg-group-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: #e2e8f0;
+      border-radius: 12px;
+    }
+    .seg-group-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background: #f1f5f9;
+      border-radius: 12px;
+    }
+    @media (min-width: 600px) {
+      .seg-group-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    .seg-btn {
+      padding: 10px 6px;
+      border: 0;
+      border-radius: 9px;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      background: transparent;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.3;
+    }
+    .seg-btn:hover { color: var(--text-main); }
+    .seg-btn.is-active {
+      background: #fff;
+      color: var(--blue-text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+    .seg-btn .sub-caption {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+      margin-top: 1px;
+    }
+    .seg-btn.is-active .sub-caption { color: #3b82f6; }
+
+    .type-hint {
+      margin: 0;
+      font-size: var(--fs-xs);
+      color: #475569;
+      line-height: 1.55;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .textarea-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: var(--fs-xs);
+      color: #64748b;
+    }
+
+    /* Result Tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .result-tab-btn {
+      padding: 13px 8px;
+      border: 0;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      color: #64748b;
+      font-size: var(--fs-base);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .result-tab-btn:hover { color: var(--text-main); }
+    .result-tab-btn.is-active {
+      background: #fff;
+      color: var(--blue-text);
+      border-bottom-color: var(--blue);
+    }
+
+    .info-box {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: var(--fs-sm);
+      color: #1e3a8a;
+      line-height: 1.6;
+    }
+    .info-box-title {
+      font-weight: 800;
+      color: #1e40af;
+      margin-bottom: 3px;
+    }
+
+    .ai-link-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .btn-gemini {
+      padding: 11px 6px;
+      border-radius: 11px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #4338ca;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+    }
+    .btn-gemini:hover { background: #e0e7ff; }
+    .btn-gpt {
+      padding: 11px 6px;
+      border-radius: 11px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+    }
+    .btn-gpt:hover { background: #d1fae5; }
+    .btn-download {
+      padding: 11px 6px;
+      border-radius: 11px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+    }
+    .btn-download:hover { background: #e2e8f0; }
+
+    .preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: #475569;
+    }
+    .preview-count { font-size: var(--fs-xs); font-weight: 500; color: #64748b; }
+    .code-preview {
+      margin: 0;
+      background: var(--bg-dark);
+      color: #f1f5f9;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      padding: 14px;
+      border-radius: 12px;
+      max-height: 290px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .kpi-card {
+      border-radius: 12px;
+      padding: 9px 4px;
+      border: 1px solid;
+    }
+    .kpi-label { font-size: var(--fs-xs); font-weight: 600; }
+    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 2px; }
+    .kpi-ok { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .kpi-warn { background: var(--amber-bg); border-color: var(--amber-border); color: #b45309; }
+    .kpi-miss { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .kpi-skip { background: #f1f5f9; border-color: var(--border); color: #475569; }
+
+    /* Quick Check Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .check-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--fs-sm);
+    }
+    .check-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .check-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .check-table tr:last-child td { border-bottom: 0; }
+    .row-warn { background: rgba(255, 251, 235, 0.6); }
+    .row-miss { background: rgba(255, 241, 242, 0.6); }
+    .item-group { font-size: 11px; color: #64748b; font-weight: 600; }
+    .item-name { font-weight: 700; color: var(--text-main); }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-ok { background: #d1fae5; color: #047857; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+    .pill-miss { background: #ffe4e6; color: #be123c; }
+    .pill-skip { background: #f1f5f9; color: #475569; font-weight: 600; }
+
+    /* Consent Modal */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      background: var(--bg-dark);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-head svg { width: 22px; height: 22px; color: #fbbf24; flex-shrink: 0; }
+    .modal-title { margin: 0; font-size: 16.5px; font-weight: 700; line-height: 1.35; }
+    .modal-body {
+      padding: 18px 20px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-notice-list {
+      margin: 0;
+      padding: 12px 14px 12px 28px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      color: #78350f;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .modal-notice-list li + li { margin-top: 6px; }
+    .modal-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      user-select: none;
+    }
+    .modal-check-label input {
+      margin-top: 3px;
+      width: 19px;
+      height: 19px;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+    }
+    .modal-foot { padding: 0 20px 18px; }
+    .btn-consent {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--blue);
+      border: none;
+      cursor: pointer;
+      color: #ffffff;
+    }
+    .btn-consent:hover:not(:disabled) { background: var(--blue-hover); }
+    .btn-consent:disabled {
+      background: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.6;
+      padding: 6px 8px 0;
+    }
+    .app-footer p { margin: 2px 0; }
+    .copyright-line {
+      margin-top: 6px !important;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      pointer-events: none;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: var(--bg-dark);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 24px);
+    }
+    .toast svg { width: 17px; height: 17px; color: #34d399; flex-shrink: 0; }
+    .toast-enter { animation: toastSlideUp 0.22s ease-out forwards; }
+    @keyframes toastSlideUp {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-title-wrap">
+        <div class="header-title-row">
+          <span class="brand-icon" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+          <h1 class="header-title">중개대상물 표시·광고 명시사항 자가점검기</h1>
+        </div>
+        <p class="header-sub">국토부고시 제2024-748호 · 외부 서버 통신 없는 자립형 배포판</p>
+      </div>
+      <div class="header-actions">
+        <button id="btnFontToggle" type="button" class="btn-font-toggle" aria-pressed="false">가+ 글자 크게</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- KakaoTalk In-App Browser Warning (auto-shown only in KakaoTalk) -->
+    <section id="kakaoBanner" class="kakao-banner hidden">
+      <strong>카카오톡 화면에서 열렸습니다:</strong> 카카오톡 내장 브라우저에서는 복사 버튼이나 정보 자동저장이 제한될 수 있습니다. 화면 우측 하단(또는 메뉴)에서 <strong>「다른 브라우저로 열기」</strong>를 누르거나 <strong>PC(크롬·엣지)</strong>로 접속해 주세요.
+    </section>
+
+    <!-- Legal Disclaimer Banner -->
+    <section class="disclaimer-box">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+      </svg>
+      <div>
+        <strong>이용 안내:</strong> 본 도구는 인터넷 표시·광고의 단순 누락과 형식 오류를 사전에 예방하기 위한 참고용 자가점검기입니다. 건축물대장·등록증 등 실제 공부와의 일치 여부 및 최종 법령 준수 책임은 개업공인중개사에게 있습니다.
+      </div>
+    </section>
+
+    <!-- STEP 1: Office 5대 정보 -->
+    <section class="card">
+      <button id="btnToggleOffice" type="button" class="office-toggle">
+        <div class="office-toggle-left">
+          <span class="step-badge">1</span>
+          <div style="min-width:0;">
+            <h2 class="section-title">내 중개사무소 5대 정보</h2>
+            <p id="officeSummaryText" class="office-summary">최초 1회만 입력하면 기기에 자동 저장됩니다</p>
+          </div>
+        </div>
+        <div class="office-toggle-right">
+          <span id="officeSavedBadge" class="saved-badge hidden">저장됨</span>
+          <svg id="officeChevron" class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </button>
+
+      <div id="officeFormPanel" class="office-panel">
+        <div class="form-grid">
+          <div>
+            <label for="officeName" class="field-label">사무소 명칭</label>
+            <input id="officeName" type="text" placeholder="예: 김포중앙 공인중개사사무소" class="text-input" />
+          </div>
+          <div>
+            <label for="officeRep" class="field-label">대표(개업공인중개사) 성명</label>
+            <input id="officeRep" type="text" placeholder="예: 홍길동" class="text-input" />
+          </div>
+          <div>
+            <label for="officeRegNo" class="field-label">등록번호</label>
+            <input id="officeRegNo" type="text" placeholder="예: 41570-2020-00000 또는 구 등록번호" class="text-input" />
+          </div>
+          <div>
+            <label for="officePhone" class="field-label">
+              중개사무소 연락처 <span class="field-note-red">(중개보조원 연락처는 기재 금지)</span>
+            </label>
+            <input id="officePhone" type="tel" placeholder="예: 031-980-0000, 010-1234-5678 (복수 입력 가능)" class="text-input" />
+          </div>
+        </div>
+        <div>
+          <label for="officeAddress" class="field-label">사무소 소재지</label>
+          <input id="officeAddress" type="text" placeholder="예: 경기도 김포시 사우중로 1, 1층 101호" class="text-input" />
+        </div>
+
+        <div class="btn-row">
+          <button id="btnSaveOffice" type="button" class="btn btn-primary">정보 저장</button>
+          <button id="btnCopyOfficeMd" type="button" class="btn btn-secondary">사무소 정보 복사</button>
+          <button id="btnDownloadOfficeMd" type="button" class="btn btn-secondary">파일로 저장</button>
+          <button id="btnResetOffice" type="button" class="btn btn-ghost">초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Deal Type, Property Type & Ad Text Input -->
+    <section class="card card-pad stack-14">
+      <div class="step2-head">
+        <div class="step2-head-left">
+          <span class="step-badge">2</span>
+          <h2 class="section-title">거래형태 · 매물 유형 및 게시글 입력</h2>
+        </div>
+        <div class="step2-head-actions">
+          <button id="btnLoadSample" type="button" class="btn btn-chip-blue">예시 게시글 입력</button>
+          <button id="btnClearPost" type="button" class="btn btn-chip-gray">지우기</button>
+        </div>
+      </div>
+
+      <!-- Upper selector: Deal Type -->
+      <div class="selector-block">
+        <div class="selector-label">① 거래형태 선택</div>
+        <div class="seg-group-2" role="tablist" aria-label="거래형태">
+          <button type="button" data-deal="sale" class="seg-btn deal-type-btn">매매 (교환)</button>
+          <button type="button" data-deal="lease" class="seg-btn deal-type-btn is-active">임대 (전세·월세)</button>
+        </div>
+      </div>
+
+      <!-- Lower selector: 4 Property Types -->
+      <div class="selector-block">
+        <div class="selector-label">② 매물 유형 선택</div>
+        <div class="seg-group-4" role="tablist" aria-label="매물 유형">
+          <button type="button" data-type="residential" class="seg-btn prop-type-btn">주택·준주택<span class="sub-caption">아파트·빌라·오피스텔</span></button>
+          <button type="button" data-type="commercial" class="seg-btn prop-type-btn is-active">상가·사무실<span class="sub-caption">지식산업센터 포함</span></button>
+          <button type="button" data-type="factory" class="seg-btn prop-type-btn">공장·창고<span class="sub-caption">일반건축물 기준</span></button>
+          <button type="button" data-type="land" class="seg-btn prop-type-btn">토지<span class="sub-caption">전·답·대·임야 등</span></button>
+        </div>
+      </div>
+
+      <p id="propTypeHint" class="type-hint"></p>
+
+      <div>
+        <label for="adTextInput" class="sr-only">게시글 본문 입력</label>
+        <textarea id="adTextInput" rows="7" placeholder="네이버페이 부동산 인쇄 미리보기 내용이나 블로그·카페에 올릴 매물 게시글 전체를 복사해 붙여넣으세요.&#10;(건축물대장·등기부등본 등 개인정보 파일은 올리지 마시고 매물 글자만 입력해 주세요.)" class="text-area"></textarea>
+        <div class="textarea-meta">
+          <span>텍스트만 분석 (매물 1건씩 입력 권장 · 개인정보 업로드 없음)</span>
+          <span id="charCount">0자</span>
+        </div>
+      </div>
+
+      <div id="piiAlertBox" class="pii-alert hidden"></div>
+
+      <button id="btnRunCheck" type="button" class="btn btn-cta">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        명시사항 점검 및 AI 정밀검증 프롬프트 생성
+      </button>
+    </section>
+
+    <!-- STEP 3: Results Section (2 Tabs) -->
+    <section id="resultSection" class="hidden">
+      <div class="card">
+        <div class="tab-bar">
+          <button type="button" data-tab="ai-md" class="result-tab-btn is-active">AI 정밀검증 프롬프트</button>
+          <button type="button" data-tab="quick-check" class="result-tab-btn">1차 빠른 점검표 (참고용)</button>
+        </div>
+
+        <!-- TAB 1: AI 정밀검증 프롬프트 -->
+        <div id="tab-ai-md" class="result-tab-panel card-pad stack-14">
+          <div class="info-box">
+            <div class="info-box-title">AI 정밀검증 이용 안내 (필수 단계)</div>
+            <div>아래 <strong>[AI 정밀검증 프롬프트 복사]</strong> 버튼을 누른 뒤, 하단의 <strong>Gemini</strong> 또는 <strong>ChatGPT</strong> 대화창에 붙여넣어(Ctrl+V) <strong>윗 화살표(↑)</strong>로 전송해 주세요. 문맥을 분석해 <strong>게시용 표준 양식(② 모바일·PC 겸용 텍스트 추천)</strong>과 <strong>항목별 정밀 점검표</strong>를 만들어 줍니다.</div>
+          </div>
+
+          <div class="stack-12" style="gap:8px;">
+            <button id="btnCopyAiMd" type="button" class="btn btn-dark">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              AI 정밀검증 프롬프트 복사
+            </button>
+
+            <div class="ai-link-grid">
+              <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-gemini">Gemini 열기 ↗</a>
+              <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="btn btn-gpt">ChatGPT 열기 ↗</a>
+              <button id="btnDownloadAiMd" type="button" class="btn btn-download">텍스트 파일 저장</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="preview-head">
+              <span>생성된 AI 정밀검증 요청서 미리보기</span>
+              <span id="mdLengthBadge" class="preview-count">0자</span>
+            </div>
+            <pre id="aiMdPreview" class="code-preview"></pre>
+          </div>
+        </div>
+
+        <!-- TAB 2: 1차 빠른 점검표 -->
+        <div id="tab-quick-check" class="result-tab-panel hidden card-pad stack-14">
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-ok">
+              <div class="kpi-label">충족</div>
+              <div id="kpiOk" class="kpi-val">0</div>
+            </div>
+            <div class="kpi-card kpi-warn">
+              <div class="kpi-label">주의·보완</div>
+              <div id="kpiWarn" class="kpi-val">0</div>
+            </div>
+            <div class="kpi-card kpi-miss">
+              <div class="kpi-label">누락 의심</div>
+              <div id="kpiMiss" class="kpi-val">0</div>
+            </div>
+            <div class="kpi-card kpi-skip">
+              <div class="kpi-label">생략 가능</div>
+              <div id="kpiSkip" class="kpi-val">0</div>
+            </div>
+          </div>
+
+          <p class="type-hint" style="background:#fffbeb; border-color:#fde68a; color:#78350f;">
+            <strong>※ 단순 참고용 안내:</strong> 본 점검표는 AI 검증 없이 단순 글자(키워드)만 인식해 점검하므로 정확하지 않습니다. 정확한 문맥 점검과 게시용 법정 명시사항 표준 양식 작성은 반드시 왼쪽 <strong>[AI 정밀검증 프롬프트]</strong> 탭을 이용해 주세요.
+          </p>
+
+          <div class="table-wrap">
+            <table class="check-table">
+              <thead>
+                <tr>
+                  <th style="width:110px;">항목</th>
+                  <th style="width:76px; text-align:center;">판정</th>
+                  <th>확인 내용 및 보완 안내</th>
+                </tr>
+              </thead>
+              <tbody id="quickCheckBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Disclaimer & Copyright -->
+    <footer class="app-footer">
+      <p>근거: 「공인중개사법」 제18조의2, 같은 법 시행령 제17조의2, 「중개대상물의 표시·광고 명시사항 세부기준」(국토교통부고시 제2024-748호)</p>
+      <p>본 웹페이지는 외부 CDN이나 서버로 데이터를 전송하지 않으며, 입력한 사무소 정보는 본인 기기 브라우저에만 저장됩니다.</p>
+      <p class="copyright-line">© 2026 김포시 (제작·배포: 김포시 토지정보과) · 본 도구의 저작권은 김포시에 있으며, 영리 목적의 무단 복제·변조·재배포를 금합니다.</p>
+    </footer>
+  </main>
+
+  <!-- Mandatory Consent Modal on Entry -->
+  <div id="consentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="consentModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+        </svg>
+        <h2 id="consentModalTitle" class="modal-title">이용 안내 및 사용자 책임 동의</h2>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;">본 <strong>「중개대상물 표시·광고 명시사항 자가점검기」</strong>는 김포시에서 개업공인중개사의 단순 기재 누락 예방을 지원하기 위해 제작·배포하는 <strong>참고용 보조 도구</strong>입니다.</p>
+        <ul class="modal-notice-list">
+          <li>본 도구와 AI 점검 결과는 입력된 텍스트의 <strong>형식상 누락 여부만 확인</strong>하며, 건축물대장·토지대장·등기사항증명서·등록증 등 실제 공부와의 일치 여부 및 위반건축물 여부는 검증하지 않습니다.</li>
+          <li>외부 AI 서비스(ChatGPT·Gemini 등) 이용 과정에서 발생할 수 있는 <strong>AI 오답(임의 추측) 및 개인정보 입력에 따른 관리 책임</strong> 역시 이용자 본인에게 있습니다.</li>
+          <li><strong>도구의 사용, 게시 전 최종 사실확인 및 법령 준수 책임은 이용자(개업공인중개사) 본인에게 있으며</strong>, 김포시는 본 도구의 결과 활용에 따른 행정처분·법적 분쟁에 대하여 책임을 지지 않습니다.</li>
+        </ul>
+        <label class="modal-check-label">
+          <input id="consentCheckbox" type="checkbox" />
+          <span>위 안내사항을 모두 확인하였으며, 도구 사용 및 사실확인·법령 준수 책임이 이용자 본인에게 있음에 동의합니다.</span>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button id="btnConsentAgree" type="button" class="btn btn-consent" disabled>동의하고 자가점검기 이용하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">
+    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMsg">처리되었습니다.</span>
+  </div>
+
+  <script>
+    (function () {
+      /* =====================================================================
+         1. 상수 및 매물·거래유형별 설정 (국토교통부고시 제2024-748호 기준)
+         ===================================================================== */
+      const STORAGE_KEY = 'realtor_ad_checker_office_v1';
+      const FONT_KEY = 'realtor_ad_checker_large_font_v1';
+      const PYEONG_TO_SQM = 3.305785;
+
+      const DEAL_LABELS = {
+        sale: '매매(교환)',
+        lease: '임대(전세·월세)'
+      };
+
+      const PROP_CONFIG = {
+        residential: {
+          label: '주택·준주택(아파트·빌라·오피스텔·단독주택 등)',
+          hint: (deal) => deal === 'sale'
+            ? '주택·준주택 <strong>매매</strong>(고시 제6조): <strong>12개 항목 전체 필수</strong>(단독주택 통매매는 해당 층수 제외 가능), 방향은 <strong>거실·안방 등 주실 기준</strong>, 매매가격 단일가 표기.'
+            : '주택·준주택 <strong>임대</strong>(고시 제6조): <strong>12개 항목 전체 필수</strong>, <strong>전세·월세 구분 필수</strong>, 정액 관리비 월 10만원 이상 시 8개 비목 구분(의뢰인 미제시 시 생략 가능).',
+          sample: (deal) => deal === 'sale'
+            ? `김포 한강OO아파트 101동 매매 3억 5,000만원 | 정남향 로열층
+
+소재지: 경기도 김포시 사우동 123-4 한강OO아파트 101동 10층
+공급/전용면적: 112.4/84.95㎡
+거래형태 및 가격: 매매 3억 5,000만원
+용도: 공동주택(아파트)
+해당층/총층: 10/20층
+방수/욕실수: 3/2개
+방향: 남향 (거실 기준)
+사용승인일: 2018년 5월 15일
+주차대수: 총 650대 (세대당 1.3대)
+관리비: 월 평균 22만원 (전기·수도·가스 별도)
+입주가능일: 2027년 1월 하순 협의 가능
+
+김포중앙 공인중개사사무소
+대표: 홍길동 / 등록번호: 41570-2020-00000
+연락처: 031-980-0000, 010-1234-5678
+소재지: 경기도 김포시 사우중로 1, 1층 101호`
+            : `김포 사우동 역세권 아파트 전세 3억 5천 | 남향 로열층
+
+소재지: 경기도 김포시 사우동 123-4 OO아파트 102동 중층
+전용면적: 84.95㎡ (공급면적 112.4㎡)
+거래형태 및 가격: 전세 3억 5,000만원
+용도: 공동주택(아파트)
+총 층수: 20층 / 해당층: 중층
+방/욕실: 방 3개, 욕실 2개
+방향: 남향 (거실 기준)
+사용승인일: 2018년 5월 15일
+주차대수: 총 650대 (세대당 1.3대)
+관리비: 월 평균 22만원 (전기·수도·가스 별도)
+입주가능일: 2027년 1월 하순 협의 가능
+
+김포중앙 공인중개사사무소
+대표: 홍길동 / 등록번호: 41570-2020-00000
+연락처: 031-980-0000, 010-1234-5678
+소재지: 경기도 김포시 사우중로 1, 1층 101호`
+        },
+        commercial: {
+          label: '상가·사무실(지식산업센터 포함)',
+          hint: (deal) => deal === 'sale'
+            ? '상가·사무실·지식산업센터 <strong>매매</strong>(고시 제6조): <strong>방 수·관리비 생략 가능(욕실 수는 필수)</strong>, 소재지 <strong>해당 층수 포함 필수</strong>, 방향은 <strong>주된 출입구 기준</strong>.'
+            : '상가·사무실·지식산업센터 <strong>임대</strong>(고시 제6조): <strong>방 수·관리비 생략 가능(욕실 수는 필수)</strong>, <strong>전세·월세 구분 및 보증금·차임 단일가</strong>, 방향은 <strong>주된 출입구 기준</strong>.',
+          sample: (deal) => deal === 'sale'
+            ? `풍무동 1층 상가 매매 4억 2,000만원 | 배후수요 탄탄 ★김포중앙 공인중개사사무소★
+
+위치: 경기도 김포시 풍무동 OO프라자 1층
+전용면적: 33.05㎡ (계약면적 62.4㎡)
+거래형태 및 가격: 매매 4억 2,000만원
+용도: 제1종근린생활시설
+총 층수: 10층 / 해당층: 1층
+화장실: 남녀 공용 화장실 1개 (해당층 복도)
+방향: 동향 (주된 출입구 기준)
+사용승인일: 2020년 2월 6일
+주차대수: 총 149대
+입주가능일: 즉시입주
+
+김포중앙 공인중개사사무소 / 대표 홍길동
+등록번호: 41570-2020-00000 / 031-980-0000
+경기도 김포시 사우중로 1, 1층 101호`
+            : `풍무동 1인 미용실 상가 임대 | 무권리 시설 완비, 보증금 1천/ 월 70만원 ★김포중앙 공인중개사사무소★
+
+1. 물건 기본 개요 및 위치
+위치: 경기도 김포시 풍무동 OO프라자 1층
+면적: 전용면적 20.67㎡ (계약면적 47.06㎡)
+방향: 동향(점포 출입구)
+사용승인: 20년 2월 6일
+총층: 10층 / 해당층: 1층
+주차: 149대 (자주식)
+용도: 2종근생/일반음식점
+방, 욕실 갯수 0, 남녀 화장실 각 1(해당층 복도위치)
+임대조건: 보증금 1,000만 원 / 월세 70만 원
+
+임대료 외 추가적인 비용부담없이 바로 오픈이 가능한 1인 미용실 임대물건입니다.
+몸만 들어와도 되는 완벽한 시설 완비 상태로 곧바로 영업을 시작할 수 있습니다.
+
+김포중앙 공인중개사사무소
+대표: 홍길동
+등록번호: 41570-2020-00000
+공일공 일이삼사 오육칠팔
+경기도 김포시 사우중로 1, 1층 101호`
+        },
+        factory: {
+          label: '공장·창고',
+          hint: (deal) => deal === 'sale'
+            ? '공장·창고 <strong>매매</strong>(고시 제6조+제5조): 비주거용 건축물 11개 항목(방 수·관리비 생략, <strong>욕실 수 필수</strong>, 일반건축물 연면적·단층 인식) + <strong>토지면적(㎡)·지목(진입로 포함 시 별도 확인)</strong>까지 함께 점검합니다.'
+            : '공장·창고 <strong>임대</strong>(고시 제6조): 비주거용 건축물 11개 항목(방 수·관리비 생략, <strong>욕실 수 필수</strong>, 연면적·단층 인식)을 점검하며, 본문에 참고용 대지 평수가 있어도 토지 매매 위반으로 오판하지 않습니다.',
+          sample: (deal) => deal === 'sale'
+            ? `김포 대곶면 단독 공장 매매 15억원 | 대형차량 진입 가능
+
+소재지: 경기도 김포시 대곶면 대벽리 (단층 1층 단독)
+건축물 연면적: 330㎡ / 대지면적: 992㎡ (진입로 지분 포함)
+지목: 공장용지
+거래형태 및 가격: 매매 15억원
+건축물 용도: 공장
+총 층수: 지상 1층(단층)
+화장실: 내부 화장실 1개
+방향: 남향 (주된 출입구 기준)
+사용승인일: 2019년 8월 20일
+주차대수: 4대
+입주가능일: 2027년 2월 중순 협의 가능
+
+김포중앙 공인중개사사무소 / 대표 홍길동
+등록번호: 41570-2020-00000 / 031-980-0000
+경기도 김포시 사우중로 1, 1층 101호`
+            : `김포 양촌읍 단독 창고 임대 | 보증금 3,000만원 / 월세 280만원
+
+소재지: 경기도 김포시 양촌읍 학운리 1층
+건물 연면적: 264㎡ (마당 넓음, 대지 약 250평)
+거래형태 및 가격: 월세 보증금 3,000만원 / 월세 280만원
+건축물 용도: 창고시설
+총 층수: 단층(지상 1층)
+화장실: 1개
+방향: 동향 (주된 출입구 기준)
+사용승인일: 2021년 4월 10일
+주차대수: 3대
+입주가능일: 즉시입주
+
+김포중앙 공인중개사사무소 / 대표 홍길동
+등록번호: 41570-2020-00000 / 031-980-0000
+경기도 김포시 사우중로 1, 1층 101호`
+        },
+        land: {
+          label: '토지',
+          hint: (deal) => deal === 'sale'
+            ? '토지 <strong>매매</strong>(고시 제5조): <strong>소재지(읍·면·동·리 이상), 면적(㎡), 단일가격, 종류(지목), 거래형태</strong> 5개 항목과 중개사무소 5대 사항을 점검합니다.'
+            : '토지 <strong>임대</strong>(고시 제5조): 야적장 등 토지 임대차 기준으로 <strong>소재지, 면적(㎡), 보증금·차임, 지목, 거래형태</strong> 5개 항목과 중개사무소 5대 사항을 점검합니다.',
+          sample: (deal) => deal === 'sale'
+            ? `김포 대곶면 계획관리지역 토지 매매 | 창고·공장 부지 추천
+
+소재지: 경기도 김포시 대곶면 대벽리
+면적: 992㎡ (약 300평)
+지목: 답
+거래형태: 매매
+매매가격: 4억 5,000만원
+
+도로 접하고 진입로 양호한 토지입니다.
+
+김포중앙 공인중개사사무소
+대표: 홍길동 / 등록번호: 41570-2020-00000
+연락처: 031-980-0000, 010-1234-5678
+소재지: 경기도 김포시 사우중로 1, 1층 101호`
+            : `김포 통진읍 야적장 토지 임대 | 보증금 2,000만원 / 월세 150만원
+
+소재지: 경기도 김포시 통진읍 마송리
+면적: 660㎡
+지목: 잡종지
+거래형태: 월세 (임대차)
+가격: 보증금 2,000만원 / 월세 150만원
+
+김포중앙 공인중개사사무소
+대표: 홍길동 / 등록번호: 41570-2020-00000
+연락처: 031-980-0000
+소재지: 경기도 김포시 사우중로 1, 1층 101호`
+        }
+      };
+
+      const STATUS_BADGE = {
+        ok:   { label: '충족',     pillCls: 'pill-ok',   rowCls: '' },
+        warn: { label: '주의',     pillCls: 'pill-warn', rowCls: 'row-warn' },
+        miss: { label: '누락',     pillCls: 'pill-miss', rowCls: 'row-miss' },
+        skip: { label: '생략가능', pillCls: 'pill-skip', rowCls: '' }
+      };
+
+      /* =====================================================================
+         2. 상태 및 DOM 참조
+         ===================================================================== */
+      const state = {
+        dealType: 'lease',
+        propType: 'commercial',
+        officeOpen: true,
+        activeTab: 'ai-md',
+        office: { name: '', rep: '', regNo: '', phone: '', address: '' },
+        lastAiMd: ''
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const el = {
+        btnFontToggle: $('btnFontToggle'),
+        kakaoBanner: $('kakaoBanner'),
+        btnToggleOffice: $('btnToggleOffice'),
+        officeFormPanel: $('officeFormPanel'),
+        officeChevron: $('officeChevron'),
+        officeSummaryText: $('officeSummaryText'),
+        officeSavedBadge: $('officeSavedBadge'),
+        officeName: $('officeName'),
+        officeRep: $('officeRep'),
+        officeRegNo: $('officeRegNo'),
+        officePhone: $('officePhone'),
+        officeAddress: $('officeAddress'),
+        btnSaveOffice: $('btnSaveOffice'),
+        btnCopyOfficeMd: $('btnCopyOfficeMd'),
+        btnDownloadOfficeMd: $('btnDownloadOfficeMd'),
+        btnResetOffice: $('btnResetOffice'),
+        dealTypeBtns: document.querySelectorAll('.deal-type-btn'),
+        propTypeBtns: document.querySelectorAll('.prop-type-btn'),
+        propTypeHint: $('propTypeHint'),
+        adTextInput: $('adTextInput'),
+        charCount: $('charCount'),
+        piiAlertBox: $('piiAlertBox'),
+        btnLoadSample: $('btnLoadSample'),
+        btnClearPost: $('btnClearPost'),
+        btnRunCheck: $('btnRunCheck'),
+        resultSection: $('resultSection'),
+        resultTabBtns: document.querySelectorAll('.result-tab-btn'),
+        resultTabPanels: document.querySelectorAll('.result-tab-panel'),
+        btnCopyAiMd: $('btnCopyAiMd'),
+        btnDownloadAiMd: $('btnDownloadAiMd'),
+        aiMdPreview: $('aiMdPreview'),
+        mdLengthBadge: $('mdLengthBadge'),
+        kpiOk: $('kpiOk'),
+        kpiWarn: $('kpiWarn'),
+        kpiMiss: $('kpiMiss'),
+        kpiSkip: $('kpiSkip'),
+        quickCheckBody: $('quickCheckBody'),
+        toast: $('toast'),
+        toastMsg: $('toastMsg')
+      };
+
+      /* =====================================================================
+         3. 공용 유틸리티
+         ===================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toastMsg.textContent = msg;
+        el.toast.classList.remove('hidden', 'toast-enter');
+        void el.toast.offsetWidth;
+        el.toast.classList.add('toast-enter');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.add('hidden'), 2800);
+      }
+
+      function copyText(text, successMsg) {
+        if (!text) return showToast('복사할 내용이 없습니다.');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('자동 복사가 차단되었습니다. 아래 미리보기 글자를 길게 눌러 직접 복사해 주세요.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function downloadTextFile(filename, content) {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`${filename} 파일이 저장되었습니다.`);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function normalizeDigits(str) {
+        return (str || '').replace(/[^0-9]/g, '');
+      }
+
+      function extractAllPhones(str) {
+        const matches = (str || '').match(/(01[016789]|02|0[3-6][1-5]|070)[-\s.]?\d{3,4}[-\s.]?\d{4}/g);
+        return matches ? matches.map(m => m.trim()) : [];
+      }
+
+      function findMatch(text, regex) {
+        const m = text.match(regex);
+        return m ? m[0].trim() : '';
+      }
+
+      function pyeongToFloorSqm(pyeongStr) {
+        const m = (pyeongStr || '').match(/[\d,.]+/);
+        if (!m) return null;
+        const val = parseFloat(m[0].replace(/,/g, ''));
+        if (!Number.isFinite(val) || val <= 0) return null;
+        return Math.floor(val * PYEONG_TO_SQM);
+      }
+
+      function korPhoneToDigits(str) {
+        const map = { '공': '0', '영': '0', '일': '1', '이': '2', '삼': '3', '사': '4', '오': '5', '육': '6', '칠': '7', '팔': '8', '구': '9' };
+        const digits = (str || '').split('').map(ch => map[ch] || (/[0-9]/.test(ch) ? ch : '')).join('');
+        if (digits.length === 11) return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+        if (digits.length === 10) return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
+        return str;
+      }
+
+      function normalizeApprovalDate(str) {
+        const m = (str || '').match(/(\d{2,4})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})/);
+        if (!m) return str;
+        let y = parseInt(m[1], 10);
+        if (y < 100) y = y >= 50 ? 1900 + y : 2000 + y;
+        return `${y}년 ${parseInt(m[2], 10)}월 ${parseInt(m[3], 10)}일`;
+      }
+
+      function detectPiiWarnings(text) {
+        const warnings = [];
+        if (/\b\d{6}\s*-\s*[1-4]\d{6}\b/.test(text)) {
+          warnings.push('주민등록번호로 보이는 숫자(6자리-7자리)');
+        }
+        if (/(주민등록번호|등기부등본|등기사항전부증명서|고유번호\s*[:：]?\s*\d|【갑\s*구】|【을\s*구】|\b갑구\b|\b을구\b|소유자\s*[:：]\s*[가-힣]{2,4})/.test(text)) {
+          warnings.push('등기부등본·건축물대장 고유 항목(소유자·갑구·을구·고유번호 등)');
+        }
+        return warnings;
+      }
+
+      /* =====================================================================
+         4. 중개사무소 5대 정보 저장/불러오기
+         ===================================================================== */
+      function readOfficeFromInputs() {
+        return {
+          name: el.officeName.value.trim(),
+          rep: el.officeRep.value.trim(),
+          regNo: el.officeRegNo.value.trim(),
+          phone: el.officePhone.value.trim(),
+          address: el.officeAddress.value.trim()
+        };
+      }
+
+      function applyOfficeToInputs(o) {
+        el.officeName.value = o.name || '';
+        el.officeRep.value = o.rep || '';
+        el.officeRegNo.value = o.regNo || '';
+        el.officePhone.value = o.phone || '';
+        el.officeAddress.value = o.address || '';
+      }
+
+      function hasOfficeInfo(o) {
+        return Boolean(o.name || o.rep || o.regNo || o.phone || o.address);
+      }
+
+      function buildOfficeText(o) {
+        return `[내 중개사무소 5대 명시사항]
+- 사무소 명칭: ${o.name || '[입력 필요]'}
+- 대표(개업공인중개사) 성명: ${o.rep || '[입력 필요]'}
+- 등록번호: ${o.regNo || '[입력 필요]'}
+- 중개사무소 연락처: ${o.phone || '[입력 필요]'} (※ 중개보조원 연락처는 기재 금지)
+- 사무소 소재지: ${o.address || '[입력 필요]'}
+`;
+      }
+
+      function renderOfficeHeader() {
+        const o = state.office;
+        if (hasOfficeInfo(o)) {
+          el.officeSummaryText.textContent = [o.name, o.rep ? `대표 ${o.rep}` : '', o.regNo].filter(Boolean).join(' · ');
+          el.officeSavedBadge.classList.remove('hidden');
+        } else {
+          el.officeSummaryText.textContent = '최초 1회만 입력하면 기기에 자동 저장됩니다';
+          el.officeSavedBadge.classList.add('hidden');
+        }
+        el.officeFormPanel.classList.toggle('hidden', !state.officeOpen);
+        el.officeChevron.style.transform = state.officeOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+
+      function loadSavedOffice() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            state.office = { ...state.office, ...JSON.parse(raw) };
+            applyOfficeToInputs(state.office);
+            if (hasOfficeInfo(state.office)) state.officeOpen = false;
+          }
+        } catch (e) {}
+        renderOfficeHeader();
+      }
+
+      function saveOffice(silent) {
+        state.office = readOfficeFromInputs();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.office)); } catch (e) {}
+        if (hasOfficeInfo(state.office)) {
+          if (!silent) {
+            state.officeOpen = false;
+            showToast('중개사무소 정보가 기기에 저장되었습니다.');
+          }
+        } else if (!silent) {
+          showToast('입력된 내용이 없어 빈 상태로 저장되었습니다.');
+        }
+        renderOfficeHeader();
+      }
+
+      /* =====================================================================
+         5. 1차 빠른 점검 엔진 (사무소 5대 / 토지 5대 / 건축물 12대 + 공장·창고 분기)
+         ===================================================================== */
+      function checkOfficeItems(text, office, add) {
+        const nameMatch = findMatch(text, /[가-힣A-Za-z0-9\s]{1,24}(공인중개사사무소|부동산중개|공인중개사)/);
+        add('사무소', '사무소 명칭', nameMatch ? 'ok' : 'miss',
+          nameMatch ? `누락 없음(명시사항 기재 확인): "${nameMatch}"` : '등록증 기재 명칭이 보이지 않습니다.');
+
+        // 고시 제3조: 지번 주소, 도로명 주소, 건물번호 생략 도로명 모두 허용
+        const roadMatches = text.match(/(경기도|서울특별시|서울|인천광역시|인천|[가-힣]+시|[가-힣]+구)[^\n]{1,40}(로|길)(\s*\d+[^\n]*)?/g);
+        const jibunMatches = text.match(/(경기도|서울특별시|서울|인천광역시|인천|[가-힣]+시|[가-힣]+군|[가-힣]+구)\s+[가-힣]+(읍|면|동|리)(\s*\d+(-\d+)?)?/g);
+        const officeAddr = (roadMatches && roadMatches.length)
+          ? roadMatches[roadMatches.length - 1].trim()
+          : (jibunMatches && jibunMatches.length ? jibunMatches[jibunMatches.length - 1].trim() : '');
+        add('사무소', '사무소 소재지', officeAddr ? 'ok' : 'miss',
+          officeAddr ? `누락 없음(명시사항 기재 확인): "${officeAddr}"` : '중개사무소 소재지를 기재하세요(지번·건물번호 생략 가능).');
+
+        // 복수 연락처(유선 + 대표 휴대폰) 지원
+        const bodyPhones = extractAllPhones(text);
+        const savedPhones = extractAllPhones(office.phone);
+        const korPhone = findMatch(text, /(공일공|영일영)[\s-]*[가-힣]{2,4}[\s-]*[가-힣]{2,4}/);
+        if (bodyPhones.length > 0) {
+          const savedDigitSet = new Set(savedPhones.map(normalizeDigits));
+          const anyMatched = savedDigitSet.size === 0 || bodyPhones.some(p => savedDigitSet.has(normalizeDigits(p)));
+          add('사무소', '중개사무소 연락처', anyMatched ? 'ok' : 'warn',
+            anyMatched
+              ? `누락 없음(기재 확인): "${bodyPhones.join(', ')}" (신고 번호 여부 확인 · 중개보조원 연락처 불가)`
+              : `확인됨(${bodyPhones.join(', ')}) · 저장된 사무소 번호(${office.phone})와 다릅니다. 유선·대표 휴대폰 병기 시 기본정보에 두 번호를 함께 저장하세요(중개보조원 번호 불가).`);
+        } else if (korPhone) {
+          add('사무소', '중개사무소 연락처', 'warn',
+            `한글 표기 감지("${korPhone}") · 형식 누락 오인 방지를 위해 숫자 표기(${korPhoneToDigits(korPhone)})로 변경을 권장합니다.`);
+        } else {
+          add('사무소', '중개사무소 연락처', 'miss', '등록관청에 신고된 중개사무소 연락처를 기재하세요(중개보조원 연락처 불가).');
+        }
+
+        // 등록번호: 5-4-5/6자리, 가-****-****, ****-****, 제****-****호 등 다양성 지원
+        const regNo = findMatch(
+          text,
+          /\d{5}\s*-\s*\d{4}\s*-\s*\d{5,6}|[가-힣]{1,2}\s*-?\s*\d{3,5}\s*-\s*\d{3,6}|제\s*\d{3,5}\s*-\s*\d{3,6}\s*호|(등록번호|등록)\s*[:：]?\s*[가-힣A-Za-z0-9]{2,6}\s*-\s*\d{3,6}(-\d{3,6})?/
+        );
+        if (regNo) {
+          const bodyDigits = normalizeDigits(regNo);
+          const savedDigits = normalizeDigits(office.regNo);
+          const mismatch = savedDigits && bodyDigits && bodyDigits !== savedDigits;
+          add('사무소', '등록번호', mismatch ? 'warn' : 'ok',
+            mismatch ? `확인됨(${regNo}) · 저장된 등록번호(${office.regNo})와 다릅니다.` : `누락 없음(명시사항 기재 확인): "${regNo}"`);
+        } else if (office.regNo && text.includes(office.regNo)) {
+          add('사무소', '등록번호', 'ok', `누락 없음(저장된 등록번호 "${office.regNo}" 기재 확인)`);
+        } else {
+          add('사무소', '등록번호', 'miss', '등록증 기재 등록번호가 누락되었습니다.');
+        }
+
+        const repMatch = findMatch(text, /(대표|대표자|개업공인중개사|성명)\s*[:：]?\s*[가-힣]{2,4}/);
+        if (repMatch) {
+          add('사무소', '대표자 성명', 'ok', `누락 없음(명시사항 기재 확인): "${repMatch}"`);
+        } else if (office.rep && text.includes(office.rep)) {
+          add('사무소', '대표자 성명', 'ok', `누락 없음(저장된 성명 "${office.rep}" 기재 확인)`);
+        } else {
+          add('사무소', '대표자 성명', 'miss', '개업공인중개사 성명(대표자)이 보이지 않습니다.');
+        }
+      }
+
+      function checkPriceAndDeal(text, group, dealType, add) {
+        const price = findMatch(text, /(보증금|월세|전세|매매가격|매매가?|임대조건|가격)\s*[:：]?\s*[\d,.\s억천만백원/]+/);
+        // 뒤에 숫자가 이어지는 실제 범위(3억~4억) 또는 'O억대'만 범위 가격으로 탐지
+        const rangePrice = findMatch(text, /\d+\s*(억|천|만)\s*원?\s*(대|~\s*\d)/);
+        if (price && !rangePrice) {
+          add(group, '가격', 'ok', `누락 없음(명시사항 기재 확인): "${price.slice(0, 36)}"`);
+        } else if (rangePrice) {
+          add(group, '가격', 'warn', `범위 가격("${rangePrice}") 감지 · 거래예정금액은 단일가격으로 표기해야 합니다.`);
+        } else {
+          add(group, '가격', 'miss', dealType === 'sale'
+            ? '매매가격을 단일가격으로 기재하세요.'
+            : '보증금과 차임(월세) 또는 전세보증금을 단일가격으로 기재하세요.');
+        }
+
+        const dealSpecific = findMatch(text, /(매매|교환|전세|월세)/);
+        const dealGeneric = findMatch(text, /(임대차|임대)/);
+        if (dealType === 'lease') {
+          if (dealSpecific && /(전세|월세)/.test(dealSpecific)) {
+            add(group, '거래형태', 'ok', `누락 없음(명시사항 기재 확인): "${dealSpecific}"`);
+          } else if (dealGeneric) {
+            add(group, '거래형태', 'warn', `"${dealGeneric}"만 감지됨 · 임대차는 반드시 '전세'와 '월세'로 구분해 표기해야 합니다.`);
+          } else {
+            add(group, '거래형태', 'miss', '임대차(전세/월세 구분)를 명확히 기재하세요.');
+          }
+        } else {
+          if (dealSpecific) {
+            add(group, '거래형태', 'ok', `누락 없음(명시사항 기재 확인): "${dealSpecific}"`);
+          } else if (dealGeneric) {
+            add(group, '거래형태', 'warn', `선택하신 거래형태는 매매이나 본문에 "${dealGeneric}"가 감지됩니다. 거래형태를 확인하세요.`);
+          } else {
+            add(group, '거래형태', 'miss', '매매·교환 등 거래형태를 기재하세요.');
+          }
+        }
+      }
+
+      function checkLandItems(text, dealType, add) {
+        const loc = findMatch(text, /([가-힣]+(시|군|구)\s*)?[가-힣]+(읍|면|동|리)(\s*\d+(-\d+)?)?/);
+        add('토지', '소재지', loc ? 'ok' : 'miss', loc ? `누락 없음(명시사항 기재 확인): "${loc}"` : '토지대장상 읍·면·동·리 이상 소재지를 기재하세요.');
+
+        const sqm = findMatch(text, /\d[\d,.]*\s*(㎡|m2|m²|제곱미터)/i);
+        const pyeong = findMatch(text, /\d[\d,.]*\s*평/);
+        if (sqm) {
+          add('토지', '면적(㎡)', 'ok', pyeong ? `누락 없음(명시사항 기재 확인): "${sqm}" (평수 병기 무방)` : `누락 없음(명시사항 기재 확인): "${sqm}"`);
+        } else if (pyeong) {
+          const est = pyeongToFloorSqm(pyeong);
+          const estNote = est ? ` (단순 환산 참고: 약 ${est.toLocaleString()}㎡ · 반드시 토지대장의 정확한 ㎡ 확인 후 기재)` : '';
+          add('토지', '면적(㎡)', 'warn', `평 표기("${pyeong}")만 감지됨 · 반드시 제곱미터(㎡)로 표기하세요.${estNote}`);
+        } else {
+          add('토지', '면적(㎡)', 'miss', '토지대장상 면적(㎡)을 기재하세요.');
+        }
+
+        checkPriceAndDeal(text, '토지', dealType, add);
+
+        const jimok = findMatch(text, /(지목|용도)\s*[:：]?\s*[가-힣]{1,8}|(?:^|[\s,(·/])(대지|전|답|임야|잡종지|공장용지|창고용지|과수원|목장용지|도로|하천|유지)(?=$|[\s,.)·/])/);
+        add('토지', '종류(지목)', jimok ? 'ok' : 'miss', jimok ? `누락 없음(명시사항 기재 확인): "${jimok.trim()}"` : '토지대장상 지목(대, 전, 답, 임야 등)을 기재하세요.');
+      }
+
+      function checkBuildingItems(text, propType, dealType, add) {
+        const isNonRes = propType === 'commercial' || propType === 'factory';
+        const isFactory = propType === 'factory';
+        const isSingleHouse = propType === 'residential' && /단독주택/.test(text) && !/다가구/.test(text);
+
+        // 1. 소재지 (해당 층수) — 네이버페이 '해당층/총층 10/20층' 지원 + 단독주택 통매매 예외
+        const loc = findMatch(text, /([가-힣]+(시|군|구)\s*)?[가-힣]+(읍|면|동|리)(\s*\d+(-\d+)?)?/);
+        const naverFloor = text.match(/해당\s*층\s*\/\s*총\s*층\s*[:：]?\s*(지하\s*\d+|B\d+|\d+|저|중|고)\s*\/\s*(\d+)\s*층?/i);
+        const textWithoutTotalFloor = text.replace(/(총\s*층수?|총층|지상)\s*[:：]?\s*\d+\s*층/g, '');
+        const floor = naverFloor
+          ? `${naverFloor[1]}층`
+          : findMatch(textWithoutTotalFloor, /(해당\s*층수?|해당층)\s*[:：/]?\s*(지하\s*\d+층|B\d+층?|\d+층|저층|중층|고층)|(지하\s*\d+층|B\d+층?|\d+층|저층|중층|고층|단층)/i);
+
+        if (loc && floor) {
+          add('건축물', '소재지(해당 층수)', 'ok', `누락 없음(명시사항 기재 확인): "${loc}" / 해당 층수 "${floor}"`);
+        } else if (loc && isSingleHouse && dealType === 'sale') {
+          add('건축물', '소재지(해당 층수)', 'ok', `누락 없음(단독주택 통매매): "${loc}" (단독주택 통거래는 해당 층수 생략 가능, 다가구 일부 임대 시 해당 층수 필수)`);
+        } else if (loc) {
+          add('건축물', '소재지(해당 층수)', 'warn', `소재지("${loc}")는 있으나 매물의 해당 층수가 누락되었습니다(총 층수와 별개).`);
+        } else {
+          add('건축물', '소재지(해당 층수)', 'miss', '소재지 및 매물의 해당 층수를 기재하세요.');
+        }
+
+        // 2. 면적(㎡) — 네이버페이 '공급/전용면적 112.4/84.95㎡' + 공장 일반건축물 '연면적/건축면적' + 평수 안전 환산 참고
+        const naverArea = text.match(/(공급|계약)\s*\/\s*전용\s*면적?\s*[:：]?\s*[\d,.]+\s*\/\s*([\d,.]+)\s*(㎡|m2|m²|제곱미터)/i);
+        const dedicatedArea = naverArea
+          ? `전용 ${naverArea[2]}${naverArea[3]}`
+          : findMatch(text, /(전용면적|전용)\s*[:：]?\s*[\d,.]+\s*(㎡|m2|m²|제곱미터)/i);
+        const factoryArea = isFactory ? findMatch(text, /(연면적|건축면적|건물\s*면적|현황\s*면적)\s*[:：]?\s*[\d,.]+\s*(㎡|m2|m²|제곱미터)/i) : '';
+        const anySqm = findMatch(text, /[\d,.]+\s*(㎡|m2|m²|제곱미터)/i);
+        const pyeong = findMatch(text, /[\d,.]+\s*평/);
+
+        if (dedicatedArea || factoryArea) {
+          const found = dedicatedArea || factoryArea;
+          const extraNote = (isFactory && dealType === 'lease' && /대지[^\n]{0,12}평/.test(text))
+            ? ' (참고: 공장·창고 임대 시 대지 평수 소개는 공인중개사법 위반은 아니나 ㎡ 병기 권장)'
+            : (pyeong ? ' (평수 병기 무방)' : '');
+          add('건축물', isFactory ? '건축물 면적(㎡)' : '전용면적(㎡)', 'ok', `누락 없음(명시사항 기재 확인): "${found}"${extraNote}`);
+        } else if (anySqm) {
+          add('건축물', isFactory ? '건축물 면적(㎡)' : '전용면적(㎡)', 'warn', `㎡ 표기("${anySqm}")는 있으나 '${isFactory ? '전용면적 또는 일반건축물 현황 면적(연면적)' : '전용면적'}' 구분을 명확히 적어주세요.`);
+        } else if (pyeong) {
+          const est = pyeongToFloorSqm(pyeong);
+          const estNote = est ? ` (단순 환산 참고: 약 ${est.toLocaleString()}㎡ · 반드시 건축물대장의 정확한 ㎡ 확인 후 기재)` : '';
+          add('건축물', isFactory ? '건축물 면적(㎡)' : '전용면적(㎡)', 'warn', `평 표기("${pyeong}")만 감지됨 · 반드시 제곱미터(㎡)로 표기해야 합니다.${estNote}`);
+        } else {
+          add('건축물', isFactory ? '건축물 면적(㎡)' : '전용면적(㎡)', 'miss', '전용면적(일반건축물은 현황 면적)을 제곱미터(㎡)로 기재하세요.');
+        }
+
+        // 3. 가격 & 5. 거래형태
+        checkPriceAndDeal(text, '건축물', dealType, add);
+
+        // 4. 중개대상물 종류
+        const kind = findMatch(text, /(건축물\s*용도|용도|종류)\s*[:：]?\s*[^\n,]{2,26}|(제?[12]종\s*근린생활시설|[12]종근생|근린생활시설|공동주택|단독주택|다세대주택|다가구주택|아파트|오피스텔|업무시설|판매시설|공장|창고시설|창고|일반음식점)/);
+        add('건축물', '중개대상물 종류', kind ? 'ok' : 'miss',
+          kind ? `누락 없음(명시사항 기재 확인): "${kind.trim()}" (위반건축물·미등기건물 해당 시 별도 표기 필수)` : '건축법상 건축물 용도를 기재하세요.');
+
+        // 6. 총 층수 — 네이버페이 '해당층/총층 10/20층' 및 공장 '단층' 지원
+        const totalFloor = naverFloor
+          ? `총 ${naverFloor[2]}층`
+          : findMatch(text, /(총\s*층수?|총층|지상)\s*[:：]?\s*\d+\s*층|단층/);
+        add('건축물', '총 층수', totalFloor ? 'ok' : 'miss',
+          totalFloor ? `누락 없음(명시사항 기재 확인): "${totalFloor}"` : '건축물대장상 총 층수(예: 총 10층, 단층은 지상 1층)를 기재하세요.');
+
+        // 7. 입주가능일 — '협의' 단독 표기 버그 수정!
+        const moveInExplicit = findMatch(text, /(입주가능일|입주일|입주시기|입주)\s*[:：]?\s*(즉시\s*입주|즉시|\d{2,4}[.\-/년]\s*\d{1,2}[.\-/월]?(\s*\d{1,2}일?|\s*(초순|중순|하순))?)/);
+        const moveInConsultOnly = findMatch(text, /(입주가능일|입주일|입주시기|입주)\s*[:：]?\s*협의/);
+        const moveInImplicit = findMatch(text, /(바로\s*오픈|곧바로\s*영업|즉시\s*영업|몸만\s*들어|즉시\s*가능)/);
+        if (moveInExplicit) {
+          add('건축물', '입주가능일', 'ok', `누락 없음(명시사항 기재 확인): "${moveInExplicit}"`);
+        } else if (moveInConsultOnly) {
+          add('건축물', '입주가능일', 'warn', `"${moveInConsultOnly}" 단독 표기는 불가합니다. 실제 날짜, '즉시입주', 또는 'O월 초순·중순·하순'을 명시하세요.`);
+        } else if (moveInImplicit) {
+          add('건축물', '입주가능일', 'warn', `문맥상 즉시입주 취지("${moveInImplicit}")가 있으나 '입주가능일: 즉시입주' 항목 표기가 빠져 누락으로 오인될 수 있습니다.`);
+        } else {
+          add('건축물', '입주가능일', 'miss', '실제 날짜, "즉시입주" 또는 "O월 초·중·하순"을 명시하세요.');
+        }
+
+        // 8. 방·욕실 수 — 네이버페이 '방수/욕실수 3/2개' 지원 (비주거용은 방 수 생략 가능, 욕실 수 필수!)
+        const naverRoomBath = text.match(/방\s*수?\s*\/\s*(욕실|화장실)\s*수?\s*[:：]?\s*(\d+)\s*\/\s*(\d+)\s*(개|실)?/);
+        const bath = naverRoomBath
+          ? `욕실 ${naverRoomBath[3]}개`
+          : findMatch(text, /(욕실|화장실)\s*[:：]?\s*[^\n]{0,18}\d+\s*(개|실)?|(방\s*\d+[^\n]{0,10}(욕실|화장실)\s*\d+)/);
+        const room = naverRoomBath
+          ? `방 ${naverRoomBath[2]}개`
+          : findMatch(text, /(방\s*수?|방)\s*[:：]?\s*\d+/);
+
+        if (isNonRes) {
+          add('건축물', '방·욕실 수', bath ? 'ok' : 'miss',
+            bath ? `누락 없음(명시사항 기재 확인): "${bath.trim()}" (비주거용은 방 수 생략 가능, 욕실 수 필수)` : '비주거용 건축물은 방 수 생략 가능하나 욕실(화장실) 수는 필수 기재입니다.');
+        } else {
+          add('건축물', '방·욕실 수', (room && bath) ? 'ok' : 'miss',
+            (room && bath) ? `누락 없음(명시사항 기재 확인): "${room}" / "${bath.trim()}"` : '주택·준주택은 방 수와 욕실 수를 모두 기재하세요.');
+        }
+
+        // 9. 사용승인일
+        const approval = findMatch(text, /(사용승인일?|사용검사일?|준공인가일?|준공일?)\s*[:：]?\s*\d{2,4}[.\-/년]\s*\d{1,2}[.\-/월]\s*\d{1,2}일?/);
+        const twoDigitYear = approval && /(?:[:：]?\s*)\d{2}[.\-/년]/.test(approval) && !/\d{4}[.\-/년]/.test(approval);
+        if (approval && twoDigitYear) {
+          add('건축물', '사용승인일', 'warn', `연도 2자리 표기("${approval}") · 형식 누락 오인 방지를 위해 4자리 연도(${normalizeApprovalDate(approval)})로 표기를 권장합니다.`);
+        } else if (approval) {
+          add('건축물', '사용승인일', 'ok', `누락 없음(명시사항 기재 확인): "${approval}"`);
+        } else {
+          add('건축물', '사용승인일', 'miss', '사용승인일(사용검사일·준공인가일)을 4자리 연도로 기재하세요.');
+        }
+
+        // 10. 주차대수 — '주차 불가/없음' 및 대수 없는 '주차 가능' 구분
+        const parking = findMatch(text, /(주차대수|총\s*주차|주차)\s*[:：]?\s*(총\s*)?\d+\s*대|세대당\s*[\d.]+\s*대/);
+        const parkingNone = findMatch(text, /(주차장?\s*[:：]?\s*(불가|없음|안됨)|주차\s*불가능)/);
+        const parkingVague = findMatch(text, /주차\s*[:：]?\s*가능/);
+        if (parking) {
+          add('건축물', '주차대수', 'ok', `누락 없음(명시사항 기재 확인): "${parking}"`);
+        } else if (parkingNone) {
+          add('건축물', '주차대수', 'warn', `"${parkingNone}" 감지 · 건축물대장상 주차장이 없는 경우 '주차대수: 0대(주차 불가)'로 명시하는 것을 권장합니다.`);
+        } else if (parkingVague) {
+          add('건축물', '주차대수', 'warn', `"${parkingVague}"만 감지됨 · 건축물대장상 총 주차대수 또는 세대당 주차대수를 숫자로 기재하세요.`);
+        } else {
+          add('건축물', '주차대수', 'miss', '건축물대장상 총 주차대수 또는 세대당 주차대수를 기재하세요.');
+        }
+
+        // 11. 관리비 — '별도/협의/문의' 금액 누락 탐지
+        const maint = findMatch(text, /관리비\s*[:：]?\s*[^\n]{1,36}/);
+        const maintNoAmount = maint && !/\d|없음|무료|0원/.test(maint);
+        if (isNonRes) {
+          add('건축물', '관리비', 'skip', maint ? `기재됨("${maint.trim()}") · 비주거용 건축물은 생략 가능` : '비주거용 건축물은 생략 가능합니다.');
+        } else if (maint && !maintNoAmount) {
+          add('건축물', '관리비', 'ok', `누락 없음(명시사항 기재 확인): "${maint.trim()}" (정액 월 10만원 이상 시 8개 비목 구분, 의뢰인 미제시 시 생략 가능)`);
+        } else if (maint && maintNoAmount) {
+          add('건축물', '관리비', 'warn', `금액 없는 표기("${maint.trim()}") · 월 평균액수 또는 정액 관리비 금액(10만원 이상 시 8개 비목 구분)을 기재하세요.`);
+        } else {
+          add('건축물', '관리비', 'miss', '주택·준주택은 관리비 금액(없으면 없음/0원) 및 세부내역을 기재하세요.');
+        }
+
+        // 12. 방향 (기준 포함)
+        const dir = findMatch(text, /(방향\s*[:：]?\s*)?(동향|서향|남향|북향|남동향|남서향|북동향|북서향)/);
+        const dirBase = findMatch(text, /(거실|안방|주실|출입구|주된\s*출입구|현관|점포\s*출입구)/);
+        const baseGuide = isNonRes ? '주된 출입구 기준' : '거실·안방 등 주실 기준';
+        if (dir && dirBase) {
+          add('건축물', '방향(기준 포함)', 'ok', `누락 없음(명시사항 기재 확인): "${dir}" (${dirBase} 기준)`);
+        } else if (dir) {
+          add('건축물', '방향(기준 포함)', 'warn', `방향("${dir}")은 있으나 기준(${baseGuide})이 빠져 있습니다.`);
+        } else {
+          add('건축물', '방향(기준 포함)', 'miss', `8방위와 기준(${baseGuide})을 함께 기재하세요.`);
+        }
+
+        // 공장·창고 + 매매 시 토지 2개 항목(대지면적 ㎡, 지목) 추가 점검
+        if (isFactory && dealType === 'sale') {
+          const landSqm = findMatch(text, /(대지면적|대지|토지면적|토지|부지)\s*[:：]?\s*[\d,.]+\s*(㎡|m2|m²|제곱미터)/i);
+          const landPyeong = findMatch(text, /(대지면적|대지|토지면적|토지|부지)\s*[:：]?\s*[\d,.]+\s*평/);
+          if (landSqm) {
+            add('토지(매매)', '토지(대지)면적(㎡)', 'ok', `누락 없음(명시사항 기재 확인): "${landSqm}" (진입로 지분 포함 시 도로지분 면적 구분 권장)`);
+          } else if (landPyeong) {
+            const est = pyeongToFloorSqm(landPyeong);
+            const estNote = est ? ` (단순 환산 참고: 약 ${est.toLocaleString()}㎡ · 반드시 토지대장 확인 후 기재)` : '';
+            add('토지(매매)', '토지(대지)면적(㎡)', 'warn', `대지 평 표기("${landPyeong}")만 감지됨 · 토지 포함 공장·창고 매매는 토지대장 면적(㎡) 표기를 권장합니다.${estNote}`);
+          } else {
+            add('토지(매매)', '토지(대지)면적(㎡)', 'warn', '토지(진입로 포함)가 함께 거래되는 공장·창고 매매는 토지대장상 대지(토지)면적(㎡)을 함께 기재하세요.');
+          }
+
+          const jimok = findMatch(text, /(지목)\s*[:：]?\s*[가-힣]{1,8}|(?:^|[\s,(·/])(공장용지|창고용지|대지|잡종지|도로|전|답|임야)(?=$|[\s,.)·/])/);
+          add('토지(매매)', '지목', jimok ? 'ok' : 'warn',
+            jimok ? `누락 없음(명시사항 기재 확인): "${jimok.trim()}"` : '토지(진입로 포함)가 함께 거래되는 공장·창고 매매는 토지대장상 지목(공장용지·창고용지·도로 등)을 함께 기재하세요.');
+        }
+      }
+
+      function runQuickCheck(text, propType, dealType, office) {
+        const results = [];
+        const add = (group, item, status, detail) => results.push({ group, item, status, detail });
+        checkOfficeItems(text, office, add);
+        if (propType === 'land') checkLandItems(text, dealType, add);
+        else checkBuildingItems(text, propType, dealType, add);
+        return results;
+      }
+
+      /* =====================================================================
+         6. AI 정밀검증 프롬프트 생성기
+         ===================================================================== */
+      function buildCriteriaBlock(propType, dealType) {
+        if (propType === 'land') {
+          return `### [토지 필수 명시사항 - 국토부고시 제2024-748호 제5조]
+1. 소재지: 토지대장에 기재된 소재지(읍·면·동·리까지 표시 가능)
+2. 면적: 토지대장 면적을 제곱미터(㎡)로 표시 필수 (㎡와 함께 평수를 병기한 것은 적법하므로 문제 삼지 말 것. 평수만 있고 ㎡가 없을 때만 '주의'로 지적)
+3. 가격: ${dealType === 'sale' ? '매매가격 단일가격' : '임대차 보증금과 차임(월세) 구분 단일가격'}
+4. 종류: 토지대장상 지목
+5. 거래형태: ${dealType === 'sale' ? '매매·교환 등' : '임대차(전세·월세 구분)'}`;
+        }
+
+        const isNonRes = propType === 'commercial' || propType === 'factory';
+        const isFactory = propType === 'factory';
+        const factoryExtra = (isFactory && dealType === 'sale')
+          ? `\n\n### [공장·창고 매매 추가 확인 - 토지(진입로 포함) 거래 시 고시 제5조 병행 적용]
+- 토지(대지·진입로 지분·별도 필지)가 함께 거래되는 공장·창고 매매인 경우 **토지(대지)면적(㎡)**과 **지목(공장용지·창고용지·도로 등)**도 함께 점검하고 표준 양식에 포함하세요.`
+          : (isFactory && dealType === 'lease')
+            ? `\n\n### [공장·창고 임대 참고 기준]
+- 공장·창고 임대는 건축물(고시 제6조) 기준이 적용됩니다. 건물 면적이 ㎡로 적법하게 표기되어 있다면, 본문에 참고용으로 '대지 OO평' 등이 적혀 있더라도 공인중개사법상 토지 명시사항 누락으로 오판하지 마세요(단, 보완 가이드에 「계량에 관한 법률」 및 민원 예방 차원의 ㎡ 병기 권장 메모 1줄만 덧붙이세요).`
+            : '';
+
+        return `### [건축물 및 그 밖의 토지의 정착물 12개 필수 명시사항 - 국토부고시 제2024-748호 제6조]
+1. 소재지 (매물의 주소와 '해당 층수'만 평가 — 6번 '총 층수'와 절대 혼동 금지):
+   - ${isNonRes
+     ? '비주거용 건축물(제6조제1호다목): 읍·면·동·리까지 표시 가능하되, 매물의 **해당 층수**는 반드시 포함(단층 단독 공장·창고는 1층/단층 인정)'
+     : '단독주택(제6조제1호가목): 지번 포함(의뢰인 미희망 시 읍·면·동·리, 통매매 시 해당 층수 생략 가능·다가구 일부 임대는 해당 층수 필수) / 단독주택 제외 주택·준주택(제6조제1호나목): 지번·동·**해당 층수** 포함(의뢰인 미희망 시 저/중/고 대체 가능)'}
+2. 면적 (제6조제2호): ${isFactory ? '일반건축물대장 건축물 현황 면적(연면적) 또는 집합건축물대장 전용면적을 **제곱미터(㎡)**로 표시 필수' : '전용면적을 **제곱미터(㎡)**로 표시 필수(집합건축물대장 전유부분 면적 또는 일반건축물대장 현황 면적, 확인 불가 시 실측면적)'}. **㎡와 함께 평수를 병기한 것은 적법하므로 반드시 '충족' 처리**하세요. **㎡ 없이 평수만 있는 경우** 표준 양식에는 자동 환산 숫자를 절대 넣지 말고 \`[입력 필요]\`로 비워두고, 하단 점검표 보완 가이드에만 \`1평 = 3.305785㎡\` 기준 소수점 절사 참고값(예: 단순 환산 약 OOO㎡, 공부 확인 필수)을 안내하세요.
+3. 가격 (제6조제3호): ${dealType === 'sale' ? '매매는 매매가격 단일가격' : '임대차는 보증금과 차임(월세) 또는 전세보증금을 구분하여 단일가격'}으로 표시.
+4. 중개대상물 종류 (제6조제4호): 「건축법」 제2조제2항에 따른 건축물의 용도로 구분 표시(미등기건물은 "미등기건물", 건축물대장에 위반사항 기재 시 "위반건축물" 표시).
+5. 거래형태 (제6조제5호): ${dealType === 'sale' ? '매매·교환 등 구분 표시' : '임대차는 반드시 **전세와 월세로 구분**하여 표시(단순 "임대"만 적으면 주의)'}.
+6. 총 층수 (제6조제6호 — 1번 '소재지(해당 층수)'와 엄격 분리): 건축물대장상 **건물 전체의 총 층수**(예: 지상 10층, 단층은 지상 1층)만 평가하세요.
+7. 입주가능일 (제6조제7호): 실제 입주 가능한 세부 날짜 또는 '즉시입주' 표시(합의 조정 가능 시 'O월 초순·중순·하순' 가능). **'협의' 단독 표기는 위반 소지가 있으므로 반드시 '주의'로 판정**하세요.
+8. 방 수 및 욕실(또는 화장실) 수 (제6조제8호): ${isNonRes ? '비주거용 건축물은 **방 수 생략 가능**, 단 **욕실(화장실) 수는 필수 표시**' : '건축물 현황도 등으로 확인한 방 수 및 욕실(화장실) 수 모두 필수 표시'}.
+9. 사용검사일·사용승인일·준공인가일 (제6조제9호): 행정기관이 승인한 날짜 정확히 표시(4자리 연도 권장).
+10. 주차대수 (제6조제10호): 건축물대장상 주차대수 또는 세대당 주차대수 구분 표시(주차장이 없는 경우 '0대(주차 불가)' 명시 권장).
+11. 관리비 (제6조제11호): ${isNonRes ? '비주거용 건축물은 **생략 가능**' : '정액 부과 월 10만원 이상 시 8개 비목(일반(공용)관리비, 전기료, 수도료, 가스사용료, 난방비, 인터넷 사용료, TV 사용료, 기타관리비)별 금액 표시(의뢰인 미제시 등으로 확인 불가 시 비목별 금액 생략 가능) / 그 외는 월 평균액수 및 포함 비목 표시(금액 없는 "관리비 별도·협의"는 주의)'}.
+12. 방향 (제6조제12호): ${isNonRes ? '비주거용 건축물은 **주된 출입구 기준** 8방위 및 기준 함께 표시' : '주거용 건축물은 **거실·안방 등 주실(主室) 기준** 8방위 및 기준 함께 표시'}.${factoryExtra}`;
+      }
+
+      function buildAiPromptMd(text, propType, dealType, office) {
+        const safeText = text.replace(/```/g, "'''");
+        const officeSection = hasOfficeInfo(office)
+          ? `- 사무소 명칭: ${office.name || '(미입력)'}
+- 대표(개업공인중개사) 성명: ${office.rep || '(미입력)'}
+- 등록번호: ${office.regNo || '(미입력)'}
+- 중개사무소 연락처: ${office.phone || '(미입력)'}
+- 사무소 소재지: ${office.address || '(미입력)'}`
+          : `(사전 미입력 — 아래 게시글 본문에서 중개사무소 5대 사항을 추출하여 점검하시기 바랍니다.)`;
+
+        return `# 중개대상물 인터넷 표시·광고 필수 명시사항 정밀 점검 요청
+
+당신은 「공인중개사법」 제18조의2 및 「중개대상물의 표시·광고 명시사항 세부기준」(국토교통부고시 제2024-748호)을 기준으로 개업공인중개사의 블로그·SNS 매물 게시글을 사전 점검하는 전문 도우미입니다.
+
+## 점검 원칙 (필수 준수)
+1. **텍스트 전용 분석 및 환각(임의 추측) 절대 금지:** 아래 제공된 게시글 텍스트만 분석하며, 공부 자료 제출을 요구하지 마세요. **게시글에 없는 면적·층수·사용승인일·주차대수·관리비·지목 등을 절대 추측하거나 예시 숫자로 임의 생성하지 말고 반드시 \`[입력 필요]\`로 표기**하세요.
+2. **항목별 독립 평가 (내용 혼동 금지):**
+   - **층수 엄격 분리:** \`1. 소재지\`에서는 주소와 **매물의 해당 층수**만 평가하고, \`6. 총 층수\`에서는 **건물 전체의 총 층수**만 평가하세요.
+   - **면적 평수 처리(안전 우선):** ㎡와 평수를 병기한 것은 적법하므로 반드시 \`충족\` 처리하세요. ㎡ 없이 평수만 있는 경우 표준 양식에는 자동 환산 숫자를 넣지 말고 \`[입력 필요]\`로 비워두고, 하단 점검표 보완 가이드에만 \`1평 = 3.305785㎡\` 소수점 절사 참고값을 안내하세요.
+   - **'충족' 판정 시 보완 가이드 표현 제한:** "정확하다", "사실과 일치한다", "완벽하다" 같은 표현은 쓰지 말고 **"누락이 없으며 명시사항이 명확히 기재되었습니다."**처럼 형식적 기재 사실만 안내하세요.
+3. **유연한 문맥 해석 및 형식 보완 안내:** 네이버페이 부동산 인쇄 미리보기 형식(\`공급/전용면적\`, \`해당층/총층\`, \`방수/욕실수\`), 한글 전화번호("공일공..."), 본문 속 입주 취지는 문맥을 유연하게 이해하되, **모니터링 과정에서 누락으로 오인될 수 있는 형식 미비(2자리 연도, 한글 번호, '협의' 단독 표기, 문맥상 입주 취지)는 '주의(보완 권장)'로 표시**하고 정형 수정안을 제시하세요.
+4. **공통 중개사무소 5대 사항(고시 제3조·제4조):**
+   - 명칭('사무소' 생략 가능), 소재지(지번·건물번호 생략 가능), 등록번호(\`41570-2020-00000\`, \`41570-2000-000000\`, \`****-****\`, \`가-****-****\` 등 구 등록번호 포함 다양한 형식 인정 — 자릿수 차이만으로 오류 판정 금지), 대표자 성명.
+   - 연락처: 등록관청에 신고된 유선전화·대표 휴대전화 복수 기재 허용, **소속공인중개사임을 명시하고 연락처를 추가 표기하는 경우 적법**, **중개보조원 연락처 기재 절대 금지**.
+
+## 선택된 거래형태 및 매물 유형
+- **거래형태:** ${DEAL_LABELS[dealType]}
+- **매물 유형:** ${PROP_CONFIG[propType].label}
+
+${buildCriteriaBlock(propType, dealType)}
+
+## 내 중개사무소 5대 정보
+${officeSection}
+
+## 점검할 게시글 본문
+\`\`\`text
+${safeText}
+\`\`\`
+
+## 요청 출력 형식 (아래 순서를 엄격히 지키고, 불필요한 부가 섹션은 생략하세요)
+0. **[최상단 고정 면책 문구]** 답변의 가장 첫 줄에 아래 문구를 그대로 표시하세요.
+   > ※ 본 점검 결과는 인터넷 표시·광고의 단순 누락 예방을 위한 참고용이며, 건축물대장·토지대장·등록증 등 실제 공부와의 일치 여부 및 최종 법령 준수 책임은 개업공인중개사에게 있습니다.
+1. **게시용 법정 명시사항 표준 양식 (가장 먼저 출력):**
+   - 기존 매물 광고 글을 대체할 필요 없이 **최상단이나 최하단 등 원하는 위치에 덧붙여** 활용할 수 있도록 작성하세요.
+   - **(1) PC 블로그용 표 (마크다운 표):** \`항목 | 기재 내용\` 2열 표
+   - **(2) 모바일·PC 겸용 텍스트 (\`text\` 코드블록 1개):** 복사 버튼으로 즉시 복사해 게시할 수 있는 완성본 (★ 추천)
+   - 두 양식 모두 **별도 수정 없이 즉시 게시 가능한 완성본**으로 작성하고, \`(등록관청 신고 번호)\`, \`[확인 필요]\`, \`(건물 전체 기준)\` 같은 안내 메모는 절대 넣지 마세요.
+   - **소재지(해당 층수 포함)**와 **총 층수**는 각각 별도 행으로 구분하고, **생략가능 항목**과 **위반건축물 여부** 줄은 불필요한 \`[입력 필요]\`를 넣지 말고 제외하세요(필수 항목 중 게시글에서 확인되지 않는 항목만 \`[입력 필요]\` 표기).
+   - 2자리 연도는 4자리(\`2020년 2월 6일\`), 한글 전화번호는 숫자(\`010-1234-5678\`)로 자동 교정해 반영하세요.
+2. **항목별 정밀 점검표 (하단에 마크다운 표 1개로 통합 출력):**
+   - 열 구성: \`구분 | 필수 항목 | 게시글 추출 내용 | 판정(충족/주의/누락/생략가능) | 보완 가이드\`
+   - \`충족\` 항목의 보완 가이드에는 "누락이 없으며 명시사항이 명확히 기재되었습니다."처럼 형식적 기재 확인 표현만 작성하세요.
+- **출력 제외 사항:** 재사용용 중개사무소 정보 코드블록, 추가 광고 문구 첨삭, 별도 체크리스트, 외부 웹 링크는 생성하지 마세요.`;
+      }
+
+      /* =====================================================================
+         7. UI 렌더링 및 이벤트 바인딩
+         ===================================================================== */
+      function renderSelectorsUI() {
+        el.dealTypeBtns.forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.deal === state.dealType);
+        });
+        el.propTypeBtns.forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.type === state.propType);
+        });
+        el.propTypeHint.innerHTML = PROP_CONFIG[state.propType].hint(state.dealType);
+      }
+
+      function renderQuickCheckTable(results) {
+        const counts = { ok: 0, warn: 0, miss: 0, skip: 0 };
+        el.quickCheckBody.innerHTML = results.map(r => {
+          counts[r.status]++;
+          const b = STATUS_BADGE[r.status];
+          return `
+            <tr class="${b.rowCls}">
+              <td>
+                <div class="item-group">${escapeHtml(r.group)}</div>
+                <div class="item-name">${escapeHtml(r.item)}</div>
+              </td>
+              <td style="text-align:center;">
+                <span class="status-pill ${b.pillCls}">${b.label}</span>
+              </td>
+              <td>${escapeHtml(r.detail)}</td>
+            </tr>`;
+        }).join('');
+
+        el.kpiOk.textContent = counts.ok;
+        el.kpiWarn.textContent = counts.warn;
+        el.kpiMiss.textContent = counts.miss;
+        el.kpiSkip.textContent = counts.skip;
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        el.resultTabBtns.forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.tab === tabName);
+        });
+        el.resultTabPanels.forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+        });
+      }
+
+      function executeCheck() {
+        const text = el.adTextInput.value.trim();
+        if (!text) {
+          showToast('점검할 게시글 본문을 먼저 붙여넣어 주세요.');
+          el.adTextInput.focus();
+          return;
+        }
+
+        // 개인정보·공부 키워드 오입력 경고
+        const piiWarnings = detectPiiWarnings(text);
+        if (piiWarnings.length > 0) {
+          el.piiAlertBox.innerHTML = `<strong>⚠ 개인정보 포함 의심 감지:</strong> 입력하신 글에 <strong>${escapeHtml(piiWarnings.join(', '))}</strong>이(가) 포함되어 있습니다. 외부 AI(ChatGPT·Gemini)로 전송하기 전에 소유자 성명·주민등록번호 등 개인정보를 반드시 삭제해 주세요.`;
+          el.piiAlertBox.classList.remove('hidden');
+        } else {
+          el.piiAlertBox.classList.add('hidden');
+          el.piiAlertBox.innerHTML = '';
+        }
+
+        // 점검 실행 시 입력된 중개사무소 정보 자동 저장 (저장 버튼 미클릭 분실 방지)
+        const currentOffice = readOfficeFromInputs();
+        if (hasOfficeInfo(currentOffice)) {
+          saveOffice(true);
+        }
+
+        const results = runQuickCheck(text, state.propType, state.dealType, currentOffice);
+        const aiMd = buildAiPromptMd(text, state.propType, state.dealType, currentOffice);
+
+        state.lastAiMd = aiMd;
+        el.aiMdPreview.textContent = aiMd;
+        el.mdLengthBadge.textContent = `${aiMd.length.toLocaleString()}자`;
+        renderQuickCheckTable(results);
+
+        el.resultSection.classList.remove('hidden');
+        el.resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(piiWarnings.length > 0
+          ? '개인정보 포함 의심이 감지되었습니다. 상단 빨간 경고를 꼭 확인해 주세요.'
+          : '1차 점검 및 AI 정밀검증 프롬프트 생성이 완료되었습니다.');
+      }
+
+      function applyFontSize(isLarge) {
+        document.body.classList.toggle('large-text', isLarge);
+        el.btnFontToggle.classList.toggle('is-active', isLarge);
+        el.btnFontToggle.setAttribute('aria-pressed', String(isLarge));
+        el.btnFontToggle.textContent = isLarge ? '가- 기본 글자' : '가+ 글자 크게';
+        try { localStorage.setItem(FONT_KEY, isLarge ? '1' : '0'); } catch (e) {}
+      }
+
+      function bindEvents() {
+        el.btnFontToggle.addEventListener('click', () => {
+          applyFontSize(!document.body.classList.contains('large-text'));
+        });
+
+        el.btnToggleOffice.addEventListener('click', () => {
+          state.officeOpen = !state.officeOpen;
+          renderOfficeHeader();
+        });
+        el.btnSaveOffice.addEventListener('click', () => saveOffice(false));
+        el.btnCopyOfficeMd.addEventListener('click', () => {
+          copyText(buildOfficeText(readOfficeFromInputs()), '내 중개사무소 정보가 복사되었습니다.');
+        });
+        el.btnDownloadOfficeMd.addEventListener('click', () => {
+          downloadTextFile('내_중개사무소_정보.txt', buildOfficeText(readOfficeFromInputs()));
+        });
+        el.btnResetOffice.addEventListener('click', () => {
+          if (hasOfficeInfo(readOfficeFromInputs()) && !window.confirm('저장된 중개사무소 5대 정보를 모두 삭제하시겠습니까?')) {
+            return;
+          }
+          state.office = { name: '', rep: '', regNo: '', phone: '', address: '' };
+          applyOfficeToInputs(state.office);
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          state.officeOpen = true;
+          renderOfficeHeader();
+          showToast('중개사무소 정보가 초기화되었습니다.');
+        });
+
+        el.dealTypeBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.dealType === btn.dataset.deal) return;
+            state.dealType = btn.dataset.deal;
+            renderSelectorsUI();
+            el.resultSection.classList.add('hidden');
+          });
+        });
+
+        el.propTypeBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.propType === btn.dataset.type) return;
+            state.propType = btn.dataset.type;
+            renderSelectorsUI();
+            el.resultSection.classList.add('hidden');
+          });
+        });
+
+        el.adTextInput.addEventListener('input', () => {
+          el.charCount.textContent = `${el.adTextInput.value.length.toLocaleString()}자`;
+        });
+
+        el.btnLoadSample.addEventListener('click', () => {
+          const sample = PROP_CONFIG[state.propType].sample(state.dealType);
+          el.adTextInput.value = sample;
+          el.charCount.textContent = `${sample.length.toLocaleString()}자`;
+          el.piiAlertBox.classList.add('hidden');
+          showToast(`${PROP_CONFIG[state.propType].label} (${DEAL_LABELS[state.dealType]}) 예시 게시글을 입력했습니다.`);
+        });
+
+        el.btnClearPost.addEventListener('click', () => {
+          el.adTextInput.value = '';
+          el.charCount.textContent = '0자';
+          el.piiAlertBox.classList.add('hidden');
+          el.resultSection.classList.add('hidden');
+        });
+
+        el.btnRunCheck.addEventListener('click', executeCheck);
+        el.resultTabBtns.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+        el.btnCopyAiMd.addEventListener('click', () => {
+          copyText(state.lastAiMd, '프롬프트가 복사되었습니다. AI 대화창에 붙여넣어 전송해 주세요.');
+        });
+        el.btnDownloadAiMd.addEventListener('click', () => {
+          if (state.lastAiMd) downloadTextFile('표시광고_AI정밀검증_프롬프트.txt', state.lastAiMd);
+        });
+      }
+
+      /* =====================================================================
+         8. 접속 시 사용자 책임 동의 모달 & 환경 감지
+         ===================================================================== */
+      const CONSENT_SESSION_KEY = 'realtor_ad_checker_consent_v1';
+
+      function initConsentModal() {
+        const modal = $('consentModal');
+        const checkbox = $('consentCheckbox');
+        const btnAgree = $('btnConsentAgree');
+        let agreed = false;
+        try { agreed = sessionStorage.getItem(CONSENT_SESSION_KEY) === '1'; } catch (e) {}
+
+        if (agreed) {
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+          return;
+        }
+
+        document.body.style.overflow = 'hidden';
+        checkbox.addEventListener('change', () => {
+          btnAgree.disabled = !checkbox.checked;
+        });
+        btnAgree.addEventListener('click', () => {
+          if (!checkbox.checked) return;
+          try { sessionStorage.setItem(CONSENT_SESSION_KEY, '1'); } catch (e) {}
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+          showToast('이용 안내에 동의하셨습니다. 자가점검을 시작하세요.');
+        });
+      }
+
+      function initEnvironment() {
+        if (/KAKAOTALK/i.test(navigator.userAgent || '')) {
+          el.kakaoBanner.classList.remove('hidden');
+        }
+        try {
+          if (localStorage.getItem(FONT_KEY) === '1') applyFontSize(true);
+        } catch (e) {}
+      }
+
+      // Init
+      initEnvironment();
+      renderSelectorsUI();
+      loadSavedOffice();
+      bindEvents();
+      initConsentModal();
+    })();
+  </script>
+</body>
+</html>
